@@ -47,6 +47,27 @@ models are excluded from the inventory. This check gives no evidence of
 a matched netlist, Board P fit, cooler clearance, ZPG rendering or electrical
 performance. The historical lock remains unchanged.
 
+## Historical Board P r3 and B20 interface
+
+Run `python3 -B migration/interface.py /path/to/boards` with the same pinned
+B20 pair and `board-p/board-p.kicad_pcb` under that directory. This checks
+the historical [PD20 pair](https://github.com/Takazudo/zudo-pd/blob/f700caa21759c2ef99a6296e100664f996eb4b43/doc/src/content/docs/architecture/pd20.md)
+by terminal number. Each file must match its pinned SHA-256.
+
+| Terminal | Board P r3 JOUT1 | B20 J5 |
+| --- | --- | --- |
+| 1 and 2 | VBUS_OUT | VIN |
+| 3 | ATT | Unconnected |
+| 4 | PDOK | PDOK |
+| 5 and 6 | GND | GND |
+
+The checker locates the no-connect marker at J5 pin 3 in the schematic.
+CI tests the comparison with synthetic inputs. Neither check establishes
+physical mating, a verified netlist or compatibility with a later Board P
+revision. The separate product interface still needs confirmation against
+the upstream release. The disabled-output back-feed report and outstanding
+hardware tests remain unresolved.
+
 ## Local documentation checks
 
 Use Node 26.15.1 and pnpm 11.5.2.
