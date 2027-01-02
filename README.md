@@ -64,8 +64,18 @@ by terminal number. Each file must match its pinned SHA-256.
 The checker locates the no-connect marker at J5 pin 3 in the schematic.
 CI tests the comparison with synthetic inputs. Neither check establishes
 physical mating, a verified netlist or compatibility with a later Board P
-revision. The separate product interface still needs confirmation against
-the upstream release. The disabled-output back-feed report and outstanding
+revision. The [P20 r3 contract](https://github.com/Takazudo/zudo-pd-board20/blob/fa4b47d027633d8393a31799049fca09248778f2/contracts/interface.json)
+pins the two endpoint maps. P1 belongs to B20 and carries NC, PDOK, GND and NC
+in pin order. Run `python3 -B migration/peer.py` with network access to repeat
+the CI check. It verifies the public contract's SHA-256 before comparing
+the product identities, source hashes, connector and pin order.
+
+For local verification, save the linked raw JSON outside the checkout and run
+`python3 -B migration/peer.py /path/to/interface.json /path/to/boards`.
+Include `board-p/board-p.kicad_sch` alongside the three inputs above.
+This checks all four CAD file hashes, the two layouts' terminal labels,
+the J5.3 marker and B20 P1 pad labels. The P20 schematic is hash-checked only.
+No product rendering, network continuity or hardware operation is certified. The disabled-output back-feed report and outstanding
 hardware tests remain unresolved.
 
 ## Local documentation checks
