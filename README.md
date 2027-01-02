@@ -18,6 +18,35 @@ The referenced schematic, PCB layout, component generators, symbol library, firm
 
 The documentation origin is `https://zudo-modular-power20.zudolab.dev`.
 
+## B20 placement comparison
+
+With Python 3.10+ on a clean checkout, run `python3 -B migration/check.py` and
+`python3 -B -m unittest discover -s migration`. These offline checks use the
+eight transferred files' placement lock and a separate derived inventory.
+They verify pinned bytes and list every difference by reference.
+
+To repeat the full source comparison, supply a local directory containing
+`board-b20-draft.kicad_pcb` and `board-b20-draft.kicad_sch` from
+`boards/board-b20-draft/` at the historical revision linked above.
+Run `python3 -B migration/check.py /path/to/board-b20-draft` outside CI.
+Keep those inputs outside the checkout. The checker verifies both SHA-256
+digests before parsing. It never writes the source files.
+
+`migration/placements.json` records only project placement data keyed by
+reference, with the footprint UUID, X and Y in mm and rotation in degrees.
+All 308 footprints are on F.Cu. The 261 historical lock IDs are present,
+but 17 positions differ, including six with different orientations modulo
+360°. The other 47 footprints are outside the lock. The checker lists them
+under `outside`. The board has 298 references in common with the schematic,
+plus H1–H7 and FID1–FID3. The two schematic-only symbols are power flags.
+
+The full comparison checks 905 pads, 3,582 segments, 840 vias, 12 board
+zones, 300 symbols, 866 pins and J5 pad net names. The unconnected pad name
+alone cannot prove schematic connectivity. Embedded libraries, geometry and
+models are excluded from the inventory. This check gives no evidence of
+a matched netlist, Board P fit, cooler clearance, ZPG rendering or electrical
+performance. The historical lock remains unchanged.
+
 ## Local documentation checks
 
 Use Node 26.15.1 and pnpm 11.5.2.
